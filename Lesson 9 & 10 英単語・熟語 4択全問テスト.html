@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 9 & 10 英単語・熟語 4択全問テスト</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    line-height: 1.45;
+    color: #222;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f5f5f5;
+  }
+  .container {
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .no-print {
+    background: #e8f0fe;
+    border: 1px solid #4285f4;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .btn {
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0 5px;
+  }
+  .btn:hover {
+    background: #1557b0;
+  }
+  .btn-secondary {
+    background: #5f6368;
+  }
+  .btn-secondary:hover {
+    background: #3c4043;
+  }
+  h1 {
+    font-size: 20px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 6px;
+    margin-top: 0;
+  }
+  .meta-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+  .question-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  .question-item {
+    break-inside: avoid;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 8px;
+    font-size: 13px;
+  }
+  .q-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+  .q-tag {
+    font-size: 10px;
+    background: #eee;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-right: 4px;
+    font-weight: normal;
+  }
+  .options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .options li {
+    margin: 2px 0;
+  }
+  .page-break {
+    page-break-before: always;
+    margin-top: 40px;
+    border-top: 3px double #333;
+    padding-top: 20px;
+  }
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px 12px;
+    font-size: 12px;
+  }
+  .answer-item {
+    border-bottom: 1px solid #eee;
+    padding: 2px 0;
+  }
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+      margin: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+    }
+    .no-print {
+      display: none;
+    }
+    .page-break {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <p style="margin-top:0; font-weight:bold;">PDF保存・印刷用メニュー</p>
+  <button class="btn" onclick="window.print()">PDFとして保存 / 印刷する</button>
+  <button class="btn btn-secondary" onclick="shuffleAndRender()">問題の順番をシャッフルする</button>
+  <p style="font-size:12px; color:#555; margin-bottom:0;">※「PDFとして保存 / 印刷する」を押し、送信先（プリンター）で「PDFに保存」を選択してください。</p>
+</div>
+
+<div class="container">
+  <h1>Lesson 9 & 10 英単語・熟語 4択確認テスト（全98問）</h1>
+  <div class="meta-info">
+    <span>範囲：Lesson 9 (Extinction of Languages) / Lesson 10 (Light Pollution)</span>
+    <span>年＿＿＿ 組＿＿＿ 番＿＿＿ 氏名＿＿＿＿＿＿＿＿＿＿</span>
+  </div>
+
+  <div id="questions-container" class="question-grid"></div>
+
+  <div class="page-break">
+    <h1>Lesson 9 & 10 英単語・熟語 4択確認テスト【解答】</h1>
+    <div id="answers-container" class="answer-grid"></div>
+  </div>
+</div>
+
+<script>
+const vocabList = [
+  // Lesson 9 p.138
+  { lesson: "L9", word: "untranslatable", meaning: "翻訳できない" },
+  { lesson: "L9", word: "lip", meaning: "唇" },
+  { lesson: "L9", word: "stitch", meaning: "（縫い物の）一針" },
+  { lesson: "L9", word: "minute", meaning: "詳細な" },
+  { lesson: "L9", word: "clue", meaning: "手がかり" },
+  { lesson: "L9", word: "calculate", meaning: "〜と算出する" },
+  // Lesson 9 p.139
+  { lesson: "L9", word: "median", meaning: "中央値の" },
+  { lesson: "L9", word: "trace", meaning: "形跡，痕跡" },
+  { lesson: "L9", word: "disappearance", meaning: "消滅" },
+  // Lesson 9 p.140
+  { lesson: "L9", word: "merely", meaning: "単に〜だけ" },
+  { lesson: "L9", word: "symptom", meaning: "兆候" },
+  { lesson: "L9", word: "increasing", meaning: "増加しつつある" },
+  { lesson: "L9", word: "homogeneity", meaning: "同質性" },
+  { lesson: "L9", word: "side-effect", meaning: "（予想外の）副産物" },
+  { lesson: "L9", word: "obviously", meaning: "明らかに" },
+  { lesson: "L9", word: "reflect", meaning: "〜を反映する" },
+  { lesson: "L9", word: "controller", meaning: "管制官" },
+  { lesson: "L9", word: "mere", meaning: "単なる" },
+  { lesson: "L9", word: "oral", meaning: "口述の" },
+  { lesson: "L9", word: "gather", meaning: "〜を集める" },
+  { lesson: "L9", word: "invention", meaning: "創造力" },
+  { lesson: "L9", word: "sum", meaning: "〜を要約する，まとめる" },
+  // Lesson 9 p.141
+  { lesson: "L9", word: "resurgence", meaning: "復活" },
+  { lesson: "L9", word: "dominant", meaning: "優勢な" },
+  { lesson: "L9", word: "settler", meaning: "入植者" },
+  { lesson: "L9", word: "punish", meaning: "〜を罰する" },
+  { lesson: "L9", word: "urbanized", meaning: "都会で暮らすようになった" },
+  { lesson: "L9", word: "preschooler", meaning: "就学前児童" },
+  { lesson: "L9", word: "total-immersion", meaning: "完全イマージョンの" },
+  // Lesson 9 p.142
+  { lesson: "L9", word: "flourishing", meaning: "繁栄する，元気な" },
+  { lesson: "L9", word: "dynamic", meaning: "活力のある" },
+  { lesson: "L9", word: "cease", meaning: "〜しなくなる" },
+  { lesson: "L9", word: "revival", meaning: "復活，復興" },
+  { lesson: "L9", word: "re-establish", meaning: "〜を復興する" },
+  { lesson: "L9", word: "Zionist", meaning: "シオニストの" },
+  { lesson: "L9", word: "pioneer", meaning: "〜を（ほかに先駆けて）始める" },
+  { lesson: "L9", word: "actively", meaning: "積極的に" },
+  { lesson: "L9", word: "multilingualism", meaning: "多言語使用" },
+  { lesson: "L9", word: "division", meaning: "部門" },
+  { lesson: "L9", word: "trilingualism", meaning: "3言語使用" },
+  { lesson: "L9", word: "endangered", meaning: "危機に瀕した" },
+  // Lesson 9 Expressions
+  { lesson: "L9熟", word: "under threat", meaning: "脅威にさらされて" },
+  { lesson: "L9熟", word: "die out", meaning: "絶滅する，消滅する" },
+  { lesson: "L9熟", word: "along with A", meaning: "Aと共に" },
+  { lesson: "L9熟", word: "(to) put (it) simply", meaning: "簡単に言えば" },
+  { lesson: "L9熟", word: "sum up A [A up]", meaning: "Aを要約する，まとめる" },
+  { lesson: "L9熟", word: "regard A as B", meaning: "AをBと考える，みなす" },
+  { lesson: "L9熟", word: "cease to do[doing]", meaning: "〜しなくなる" },
+  { lesson: "L9熟", word: "A as well as B", meaning: "BだけでなくAも" },
+
+  // Lesson 10 p.154
+  { lesson: "L10", word: "happily", meaning: "幸福に" },
+  { lesson: "L10", word: "visible", meaning: "（目に）見える" },
+  { lesson: "L10", word: "nocturnal", meaning: "夜行性の" },
+  { lesson: "L10", word: "diurnal", meaning: "昼行性の" },
+  { lesson: "L10", word: "adapt", meaning: "〜を適応させる" },
+  { lesson: "L10", word: "though", meaning: "〜だけれども" },
+  { lesson: "L10", word: "engineer", meaning: "〜を巧みに加工する" },
+  { lesson: "L10", word: "dam", meaning: "〜にダムを建設する" },
+  { lesson: "L10", word: "largely", meaning: "主に" },
+  { lesson: "L10", word: "lighting", meaning: "照明" },
+  { lesson: "L10", word: "outward", meaning: "外側へ" },
+  { lesson: "L10", word: "badly", meaning: "下手な，ひどく" },
+  { lesson: "L10", word: "alter", meaning: "〜を変える" },
+  { lesson: "L10", word: "wherever", meaning: "〜する所はどこでも" },
+  { lesson: "L10", word: "feeding", meaning: "摂食" },
+  // Lesson 10 p.155
+  { lesson: "L10", word: "moonlit", meaning: "月明かりの" },
+  { lesson: "L10", word: "torch", meaning: "たいまつ" },
+  { lesson: "L10", word: "gaslight", meaning: "ガス灯" },
+  { lesson: "L10", word: "faint", meaning: "かすかな" },
+  { lesson: "L10", word: "glow", meaning: "光，輝き" },
+  // Lesson 10 p.156
+  { lesson: "L10", word: "scattering", meaning: "散乱する" },
+  { lesson: "L10", word: "suburb", meaning: "郊外" },
+  { lesson: "L10", word: "light-flooded", meaning: "光があふれる" },
+  { lesson: "L10", word: "highway", meaning: "幹線道路" },
+  { lesson: "L10", word: "factory", meaning: "工場" },
+  { lesson: "L10", word: "nighttime", meaning: "夜間の" },
+  { lesson: "L10", word: "nebula", meaning: "星霧" },
+  { lesson: "L10", word: "fisherman", meaning: "漁師" },
+  { lesson: "L10", word: "attract", meaning: "〜を引き寄せる" },
+  { lesson: "L10", word: "burn", meaning: "（光などが）輝く" },
+  { lesson: "L10", word: "occupy", meaning: "〜を占有する" },
+  { lesson: "L10", word: "astonishing", meaning: "驚くほどの" },
+  { lesson: "L10", word: "biological", meaning: "生物学的な" },
+  { lesson: "L10", word: "songbird", meaning: "鳴鳥" },
+  { lesson: "L10", word: "seabird", meaning: "海鳥" },
+  { lesson: "L10", word: "capture", meaning: "〜を捕らえる" },
+  { lesson: "L10", word: "searchlight", meaning: "サーチライト，探照灯" },
+  { lesson: "L10", word: "flame", meaning: "炎" },
+  { lesson: "L10", word: "marine", meaning: "海の" },
+  { lesson: "L10", word: "migrate", meaning: "移動する" },
+  { lesson: "L10", word: "violently", meaning: "激しく" },
+  // Lesson 10 p.157
+  { lesson: "L10", word: "naturally", meaning: "自然に" },
+  { lesson: "L10", word: "newborn", meaning: "生まれたばかりの" },
+  { lesson: "L10", word: "reflective", meaning: "反射する" },
+  { lesson: "L10", word: "toad", meaning: "ヒキガエル" },
+  // Lesson 10 p.158
+  { lesson: "L10", word: "fundamental", meaning: "重要な" },
+  { lesson: "L10", word: "open-ended", meaning: "無制限の" },
+  { lesson: "L10", word: "shorten", meaning: "〜を短縮する" },
+  { lesson: "L10", word: "response", meaning: "反応" },
+  { lesson: "L10", word: "adaptable", meaning: "適応力のある" },
+  { lesson: "L10", word: "lighten", meaning: "〜を明るくする" },
+  { lesson: "L10", word: "breast", meaning: "乳房" },
+  // Lesson 10 p.159
+  { lesson: "L10", word: "universe", meaning: "宇宙" },
+  { lesson: "L10", word: "scale", meaning: "規模，大きさ" },
+  // Lesson 10 Expressions
+  { lesson: "L10熟", word: "at home", meaning: "くつろいで" },
+  { lesson: "L10熟", word: "not 〜 any more than ...", meaning: "…でないのと同様に〜でない" },
+  { lesson: "L10熟", word: "fill A with B", meaning: "AをBで満たす，いっぱいにする" },
+  { lesson: "L10熟", word: "wash out A [A out]", meaning: "Aを洗い落とす" },
+  { lesson: "L10熟", word: "make (no) sense", meaning: "意味をなす（なさない）" },
+  { lesson: "L10熟", word: "light up A [A up]", meaning: "Aを照らす，明るくする" },
+  { lesson: "L10熟", word: "make one's way to A", meaning: "Aへ進む，向かう" },
+  { lesson: "L10熟", word: "as much as A", meaning: "Aもの（量の）" },
+  { lesson: "L10熟", word: "nothing less than A", meaning: "Aにほかならない" },
+  { lesson: "L10熟", word: "〜 or so", meaning: "〜かそこら" },
+  { lesson: "L10熟", word: "no less 〜 than ...", meaning: "…と同様に〜" },
+  { lesson: "L10熟", word: "A of one's own doing", meaning: "自分で〜したA" },
+  { lesson: "L10熟", word: "cut off A [A off]", meaning: "Aを切り取る，切り離す" },
+  { lesson: "L10熟", word: "lose sight of A", meaning: "Aを見失う" },
+  { lesson: "L10熟", word: "be measured against A", meaning: "Aと比較される" }
+];
+
+const labels = ["ア", "イ", "ウ", "エ"];
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function shuffleAndRender() {
+  const qContainer = document.getElementById("questions-container");
+  const aContainer = document.getElementById("answers-container");
+  qContainer.innerHTML = "";
+  aContainer.innerHTML = "";
+
+  const shuffledVocab = shuffle(vocabList);
+
+  shuffledVocab.forEach((item, index) => {
+    const qNum = index + 1;
+    // 同じカテゴリ（単語か熟語か）からダミー選択肢を優先的に選ぶ
+    const isPhrase = item.lesson.includes("熟");
+    const pool = vocabList.filter(v => v.word !== item.word && v.lesson.includes("熟") === isPhrase);
+    const distractors = shuffle(pool).slice(0, 3).map(v => v.meaning);
+    const choices = shuffle([item.meaning, ...distractors]);
+    const correctIndex = choices.indexOf(item.meaning);
+    const correctLabel = labels[correctIndex];
+
+    // 問題描画
+    const qDiv = document.createElement("div");
+    qDiv.className = "question-item";
+    qDiv.innerHTML = `
+      <div class="q-title"><span class="q-tag">${item.lesson}</span>${qNum}. ${item.word}</div>
+      <ul class="options">
+        <li>ア. ${choices[0]}</li>
+        <li>イ. ${choices[1]}</li>
+        <li>ウ. ${choices[2]}</li>
+        <li>エ. ${choices[3]}</li>
+      </ul>
+    `;
+    qContainer.appendChild(qDiv);
+
+    // 解答描画
+    const aDiv = document.createElement("div");
+    aDiv.className = "answer-item";
+    aDiv.innerHTML = `<strong>${qNum}. ${correctLabel}</strong> (${item.meaning})`;
+    aContainer.appendChild(aDiv);
+  });
+}
+
+// 初期表示
+shuffleAndRender();
+</script>
+
+</body>
+</html>
